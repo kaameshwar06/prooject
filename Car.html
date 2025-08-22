@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>CRAZY CARS - Car Models</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: Arial, sans-serif;
+    }
+
+    body {
+      line-height: 1.6;
+      background: #e5e8ddc8;
+      color: #8a9cbf;
+    }
+
+    header, footer {
+      background: #333;
+      color: white;
+      padding: 20px;
+      text-align: center;
+    }
+
+    nav ul {
+      display: flex;
+      justify-content: center;
+      list-style: none;
+      margin-top: 10px;
+    }
+
+    nav ul li {
+      margin: 0 15px;
+    }
+
+    nav ul li a {
+      color: white;
+      text-decoration: none;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    section {
+      padding: 40px 20px;
+      text-align: center;
+      display: none;
+    }
+
+    section.active {
+      display: block;
+    }
+
+    .grid {
+      display: flex;
+      justify-content: center;
+      gap: 20px;
+      flex-wrap: wrap;
+      margin-top: 20px;
+    }
+
+    .card {
+      background: #fff;
+      padding: 10px;
+      border: 1px solid #ddd;
+      width: 200px;
+      box-shadow: 2px 2px 5px rgba(0,0,0,0.1);
+      cursor: pointer;
+      text-align: center;
+      transition: transform 0.2s;
+    }
+
+    .card:hover {
+      transform: scale(1.05);
+    }
+
+    .card img {
+      width: 100%;
+      height: 120px;
+      object-fit: cover;
+      margin-bottom: 10px;
+    }
+
+    ul.features {
+      list-style: none;
+      padding: 0;
+    }
+
+    .back-link {
+      display: inline-block;
+      margin: 20px 0;
+      color: #007BFF;
+      text-decoration: none;
+      cursor: pointer;
+    }
+
+    .model-image {
+      max-width: 100%;
+      height: auto;
+      margin: 20px 0;
+      border-radius: 6px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>AutoDrive</h1>
+    <nav>
+      <ul>
+        <li><a onclick="showSection('home')">Models</a></li>
+        <li><a onclick="showSection('brand')">Brand</a></li>
+        <li><a onclick="showSection('service')">Service</a></li>
+        <li><a onclick="showSection('contact')">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- Home / Models Section -->
+  <section id="home" class="active">
+    <h2>Our Models</h2>
+    <div class="grid">
+      <div class="card" onclick="showSection('sedan')">
+        <img src="c1.jpg" alt="Sedan">
+        <strong>Sedan</strong>
+      </div>
+      <div class="card" onclick="showSection('suv')">
+        <img src="c3.jpg" alt="SUV">
+        <strong>SUV</strong>
+      </div>
+      <div class="card" onclick="showSection('electric')">
+        <img src="c4.jpg" alt="Electric">
+        <strong>Electric</strong>
+      </div>
+      <div class="card" onclick="showSection('coupe')">
+        <img src="c2.jpg" alt="Coupe">
+        <strong>Coupe</strong>
+      </div>
+    </div>
+  </section>
+
+  <!-- Brand Section -->
+  <section id="brand">
+    <h2>About Our Brand</h2>
+    <p>CRAZY CARS is a leading car manufacturer known for innovation, style, and reliability.</p>
+  </section>
+
+  <!-- Services Section -->
+  <section id="service">
+    <h2>Our Services</h2>
+    <ul class="features">
+      <li>✅ 24/7 Customer Support</li>
+      <li>✅ Warranty & Maintenance</li>
+      <li>✅ Roadside Assistance</li>
+      <li>✅ Car Customization</li>
+    </ul>
+  </section>
+
+  <!-- Contact Section -->
+  <section id="contact">
+    <h2>Contact Us</h2>
+    <p>Email: support@autodrive.com</p>
+    <p>Phone: +61-2856-9876</p>
+    <p>Location: 123 Washington st, carpark</p>
+  </section>
+
+  <!-- Sedan Details -->
+  <section id="sedan">
+    <h2>Sedan</h2>
+    <img src="c1.jpg" alt="Sedan Car" class="model-image">
+    <p>Comfort: Typically offer comfortable seating for four or five passengers.
+
+Trunk Space: Dedicated trunk space is often ample for luggage and groceries.
+
+Fuel Economy: Generally more fuel-efficient than SUVs of comparable size due to lower weight and better aerodynamics.
+
+Handling: Often provide a more engaging and car-like driving experience.
+
+Style: Many people appreciate the classic and often elegant styling of a sedan.
+
+Noise Isolation: The separate trunk can help insulate the cabin from road noise and odors from the cargo area.</p>
+    <ul class="features">
+      <li>✔ Spacious interiors</li>
+      <li>✔ Advanced safety features</li>
+      <li>✔ Affordable pricing</li>
+    </ul>
+    <span class="back-link" onclick="showSection('home')">← Back to Models</span>
+  </section>
+
+  <!-- SUV Details -->
+  <section id="suv">
+    <h2>SUV</h2>
+    <img src="c3.jpg" alt="SUV Car" class="model-image">
+    <p>our suv Space and Practicality: Ample room for passengers (especially with 5, 6, or 7-seater options) and versatile cargo space, often expandable by folding down rear seats.
+
+Higher Driving Position: Provides better visibility of the road and a sense of safety and command.
+
+Ground Clearance: Better equipped to handle bad roads, potholes, and speed breakers. Some models also offer decent off-road capability.
+
+Road Presence: Their larger size and imposing design often give them a stronger presence on the road.
+
+Safety (Perceived & Actual): Due to their larger size and weight, many people feel safer in an SUV. Modern SUVs also come equipped with advanced safety features.
+
+Towing Capacity: Larger SUVs, especially body-on-frame ones, often have higher towing capacities.
+
+Versatility: Can handle city commutes, highway cruising, and light off-roading, depending on the model and drivetrain (FWD, RWD, AWD, 4WD options)..</p>
+    <ul class="features">
+      <li>✔ All-terrain performance</li>
+      <li>✔ Spacious for families</li>
+      <li>✔ Towing capacity</li>
+    </ul>
+    <span class="back-link" onclick="showSection('home')">← Back to Models</span>
+  </section>
+
+  <!-- Electric Details -->
+  <section id="electric">
+    <h2>Electric</h2>
+    <img src="c4.jpg" alt="Electric Car" class="model-image">
+    <p>Lower Running Costs: Electricity is generally much cheaper per kilometer than petrol or diesel. This translates to significant savings on fuel bills, especially with rising fuel prices.
+
+Lower Maintenance Costs: EVs have fewer moving parts compared to ICE vehicles (no engine oil, spark plugs, clutch, gearbox, etc.). This leads to reduced maintenance expenses and fewer trips to the service center.
+
+Environmental Benefits (Zero Tailpipe Emissions): BEVs produce zero tailpipe emissions, contributing to cleaner air in cities and reducing air pollution, a major concern in India. Even considering electricity generation, EVs generally have a lower overall carbon footprint than ICE vehicles.
+        Go green with our cutting-edge electric vehicles designed for the future.</p>
+    <ul class="features">
+      <li>✔ Zero emissions</li>
+      <li>✔ Fast charging</li>
+      <li>✔ Smart features & connectivity</li>
+    </ul>
+    <span class="back-link" onclick="showSection('home')">← Back to Models</span>
+  </section>
+
+  <!-- Coupe Details -->
+  <section id="coupe">
+    <h2>Coupe</h2>
+    <img src="c2.jpg" alt="Coupe Car" class="model-image">
+    <p>Experience style and speed in our sleek Coupe models designed for performance lovers.</p>
+    <ul class="features">
+      <li>✔ Sporty design</li>
+      <li>✔ High-performance engine</li>
+      <li>✔ Luxurious interior</li>
+    </ul>
+    <span class="back-link" onclick="showSection('home')">← Back to Models</span>
+  </section>
+
+  <footer>
+    <p>&copy; 2025 AutoDrive. All rights reserved.</p>
+  </footer>
+
+  <script>
+    function showSection(id) {
+      const sections = document.querySelectorAll('section');
+      sections.forEach(section => section.classList.remove('active'));
+      document.getElementById(id).classList.add('active');
+      window.scrollTo(0, 0);
+    }
+  </script>
+</body>
+</html>
