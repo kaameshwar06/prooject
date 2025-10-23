@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>For...of Example</title>
+</head>
+<body>
+  <h2>For...of Loop Example</h2>
+  <button onclick="showFruits()">Show Fruits</button>
+
+  <p id="result"></p>
+
+  <script>
+    function showFruits() {
+      let fruits = ["Apple", "Banana", "Mango"];
+      let text = "";
+
+      // for...of gives the values directly
+      for (let fruit of fruits) {
+        text += fruit + " ";
+      }
+
+      document.getElementById("result").innerText = text;
+    }
+  </script>
+</body>
+</html>

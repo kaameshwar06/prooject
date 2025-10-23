@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>For Loop Example</title>
+</head>
+<body>
+  <h2>For Loop Example</h2>
+  <button onclick="showNumbers()">Show Numbers</button>
+
+  <p id="result"></p>
+
+  <script>
+    function showNumbers() {
+      let text = "";
+      for (let i = 1; i <= 5; i++) {
+        text += i + " ";
+      }
+      document.getElementById("result").innerText = text;
+    }
+  </script>
+</body>
+</html>

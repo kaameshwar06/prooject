@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Simple Chat Module</title>
+  <link rel="stylesheet" href="chatbot1.css">
+</head>
+<body>
+
+  <div class="chat-container">
+    <div class="chat-header">Chat Module</div>
+    <div class="chat-box" id="chat-box"></div>
+    <div class="chat-input">
+      <input type="text" id="user-input" placeholder="Type your message...">
+      <button onclick="sendMessage()">Send</button>
+    </div>
+  </div>
+
+  <script>
+    const chatBox = document.getElementById("chat-box");
+    const userInput = document.getElementById("user-input");
+
+    function sendMessage() {
+      let message = userInput.value.trim();
+      if (message === "") return;
+
+      let userMsg = document.createElement("div");
+      userMsg.className = "message user";
+      userMsg.textContent = message;
+      chatBox.appendChild(userMsg);
+      userInput.value = "";
+      chatBox.scrollTop = chatBox.scrollHeight;
+
+      setTimeout(() => {
+        let botMsg = document.createElement("div");
+        botMsg.className = "message bot";
+        botMsg.textContent = getBotReply(message);
+        chatBox.appendChild(botMsg);
+        chatBox.scrollTop = chatBox.scrollHeight;
+      }, 600);
+    }
+
+    function getBotReply(input) {
+      input = input.toLowerCase();
+      if (input.includes("hi")) return "sollu daaa";
+      if (input.includes("how are you")) return "I'm just a bot, but I'm doing great!";
+      if (input.includes("bye")) return "Goodbye! Have a nice day 😊";
+      return "Sorry, I didn’t understand that.";
+    }
+  </script>
+
+</body>
+</html>

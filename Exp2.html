@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Mini Chat</title>
+  <style>
+    body { font-family: Arial; text-align: center; }
+    #chat-box { width: 250px; height: 200px; border: 1px solid #ccc; 
+                margin: 20px auto; padding: 5px; overflow-y: auto; text-align: left; }
+    .user { color: blue; }
+    .bot { color: green; }
+  </style>
+</head>
+<body>
+
+<h2>💬 Mini Chat</h2>
+<div id="chat-box"></div>
+<input id="user-input" placeholder="Type here...">
+<button onclick="sendMessage()">Send</button>
+
+<script>
+  const chatBox = document.getElementById("chat-box");
+  const userInput = document.getElementById("user-input");
+
+  function sendMessage() {
+    let msg = userInput.value.trim();
+    if (msg === "") return;
+    chatBox.innerHTML += `<div class='user'>You: ${msg}</div>`;
+    userInput.value = "";
+    setTimeout(() => {
+      let reply = getBotReply(msg);
+      chatBox.innerHTML += `<div class='bot'>Bot: ${reply}</div>`;
+      chatBox.scrollTop = chatBox.scrollHeight;
+    }, 500);
+  }
+
+  function getBotReply(msg) {
+    msg = msg.toLowerCase();
+    if (msg.includes("hi")) return "👋 Hello!";
+    if (msg.includes("bye")) return "Goodbye!";
+    return "😅 I don’t understand.";
+  }
+</script>
+
+</body>
+</html>\\]
